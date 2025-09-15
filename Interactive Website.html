@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      transition: background-color 0.5s;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #555;
+    }
+    .click-word {
+      font-size: 18px;
+      color: #007bff;
+      cursor: pointer;
+      text-decoration: underline;
+      margin: 15px;
+      display: inline-block;
+    }
+    #clickParagraph {
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+    #movingBox {
+      width: 80px;
+      height: 80px;
+      background: #4caf50;
+      margin: 20px auto;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.5s;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Interactive Page Webpage</h1>
+
+  <button onclick="changeBackground()">Change Background</button>
+  <br><br>
+  <span class="click-word" onclick="showMessage()">Click me for a message</span>
+  <br><br>
+  <button id="toggleButton" onclick="toggleText()">Click to Toggle</button>
+  <br><br>
+  <p id="clickParagraph" onclick="growText()">Click me to grow</p>
+  <br><br>
+  <div id="movingBox" onclick="moveBox()"></div>
+
+  <script>
+    function changeBackground() {
+      const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFD700', '#FF33A8'];
+      document.body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function showMessage() {
+      alert("Hello!");
+    }
+
+    let toggle = false;
+    function toggleText() {
+      const btn = document.getElementById('toggleButton');
+      btn.innerText = toggle ? "Click to Toggle" : "Toggled!";
+      toggle = !toggle;
+    }
+
+    let size = 16;
+    function growText() {
+      size += 4;
+      document.getElementById('clickParagraph').style.fontSize = size + "px";
+    }
+
+    function moveBox() {
+      const box = document.getElementById('movingBox');
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      box.style.left = x + "px";
+      box.style.top = y + "px";
+      box.style.position = "absolute";
+    }
+  </script>
+
+</body>
+</html>
